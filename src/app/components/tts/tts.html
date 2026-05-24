@@ -1,0 +1,24 @@
+<div class="container mt-4">
+
+  <h2>Texto a Voz</h2>
+
+  <textarea
+    [(ngModel)]="texto"
+    class="form-control mb-3"
+    rows="5"
+    placeholder="Escribe un texto...">
+  </textarea>
+
+  <button
+    class="btn btn-primary"
+    (click)="generarAudio()">
+    Convertir a Audio
+  </button>
+
+  <div class="mt-4" *ngIf="audioUrl">
+
+    <audio controls [src]="audioUrl"></audio>
+
+  </div>
+
+</div>

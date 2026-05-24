@@ -1,0 +1,35 @@
+<div class="card">
+    <div class="card-header">Conversor De Divisas [cite: 57]</div>
+    <div class="card-body">
+
+        <div class="form-group">
+            <label>Cantidad </label>
+            <input type="number" class="form-control" [(ngModel)]="cantidad" placeholder="Cantidad">
+        </div>
+
+        <div class="form-group mt-3">
+            <label>De </label>
+            <select class="form-control" [(ngModel)]="monedaOrigen">
+                <option value="USD">USD Dólares EEUU</option>
+                <option value="EUR">EUR Euros</option>
+            </select>
+        </div>
+
+        <div class="form-group mt-3">
+            <label>A </label>
+            <select class="form-control" [(ngModel)]="monedaDestino">
+                <option value="ARS">ARS Pesos Argentinos</option>
+                <option value="BRL">BRL Reales Brasileños</option>
+            </select>
+        </div>
+
+        <button class="btn btn-warning mt-4 w-100" (click)="realizarConversion()">
+            Convertir
+        </button>
+
+        <div class="mt-4 text-center" *ngIf="resultado !== null">
+            <h4>Resultado: {{ resultado | number:'1.2-2' }} {{ monedaDestino }}</h4>
+        </div>
+
+    </div>
+</div>

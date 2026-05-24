@@ -1,0 +1,16 @@
+<div class="card p-4">
+    <h3 class="text-center">Generador de Código QR</h3>
+
+    <div class="form-group mt-3">
+        <label>Ingresa un Texto o URL</label>
+        <input type="text" class="form-control" [(ngModel)]="textQr">
+    </div>
+
+    <button class="btn btn-primary mt-3 w-100" (click)="generarQr()">Generar QR</button>
+
+    <div class="text-center mt-4">
+        @if (imagenQr) {
+        <h5>Tu Código QR</h5>
+        <img [src]="'data:image/png;base64,' + imagenQr" alt="Código QR Generado" class="img-fluid border p-2"> }
+    </div>
+</div>

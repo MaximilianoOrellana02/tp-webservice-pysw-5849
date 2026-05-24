@@ -1,0 +1,41 @@
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Marcas de carros de lujo</h2>
+
+    <div class="row g-3">
+        @for (marca of marcas; track marca.id) {
+        <div class="col-6 col-md-4 col-lg-3">
+            <button class="btn btn-outline-dark w-100 py-3 fw-bold" data-bs-toggle="modal"
+                data-bs-target="#modalModelos" (click)="verModelos(marca.name, marca.id)">
+                {{ marca.name }}
+            </button>
+        </div>
+        }
+    </div>
+
+    <div class="modal fade" id="modalModelos" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="modalLabel">Modelos de {{ marcaActual }}</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body text-dark">
+        <div class="list-group">
+          @for (modelo of modelosSeleccionados; track modelo.id) {
+            <div class="list-group-item list-group-item-action text-dark">
+              <h6 class="mb-0 fw-bold">{{ modelo.name }}</h6>
+            </div>
+          } @empty {
+            <div class="text-center py-4">
+              <div class="spinner-border text-secondary" role="status"></div>
+              <p class="mt-2 mb-0">Cargando modelos...</p>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

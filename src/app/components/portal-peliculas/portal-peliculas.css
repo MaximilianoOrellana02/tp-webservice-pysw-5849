@@ -1,0 +1,13 @@
+.card {
+  padding: 10px;
+  background-color: #23272b;
+  border-radius: 20px;
+}
+
+.card img {
+    border-radius: 20px;
+}
+
+.card-text {
+  font-size: 15px;
+}
